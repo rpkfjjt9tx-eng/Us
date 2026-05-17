@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins;}
+body{background:black;color:white;overflow:hidden;}
+
+.bg{
+position:fixed;inset:0;
+background:url("photo2.jpg") center/cover no-repeat;
+z-index:-2;
+}
+
+.dark{
+position:fixed;inset:0;
+background:rgba(0,0,0,0.55);
+z-index:-1;
+}
+
+.page{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:20px;
+}
+
+.active{display:flex;}
+
+.card{
+width:95%;
+max-width:420px;
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(15px);
+padding:25px;
+border-radius:25px;
+text-align:center;
+}
+
+.btn{
+padding:12px 20px;
+border:none;
+border-radius:15px;
+background:#ffd6e5;
+margin-top:10px;
+cursor:pointer;
+}
+
+input{
+width:45px;height:50px;
+text-align:center;
+font-size:20px;
+margin:3px;
+border:none;
+border-radius:10px;
+}
+
+.option{
+display:block;
+margin:10px;
+padding:12px;
+background:#ffd4df;
+border-radius:12px;
+cursor:pointer;
+}
+
+.correct{background:#7CFF8A;}
+.wrong{background:#FF7A7A;}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+}
+
+.flip{height:140px;perspective:1000px;}
+.flip-inner{
+width:100%;height:100%;
+transition:0.8s;
+transform-style:preserve-3d;
+position:relative;
+}
+
+.flip.flipped .flip-inner{transform:rotateY(180deg);}
+
+.front,.back{
+position:absolute;
+width:100%;height:100%;
+backface-visibility:hidden;
+border-radius:10px;
+}
+
+.back{transform:rotateY(180deg);}
+.back img{width:100%;height:100%;object-fit:cover;}
+
+.envelope{
+width:200px;height:140px;
+background:pink;
+margin:auto;
+cursor:pointer;
+}
+
+.letter{
+display:none;
+background:white;
+color:black;
+padding:15px;
+margin-top:10px;
+}
+
+.call{
+position:fixed;inset:0;
+display:none;
+justify-content:center;
+align-items:center;
+background:black;
+z-index:999;
+}
+
+.hearts{position:fixed;inset:0;pointer-events:none;}
+.heart{position:absolute;animation:float 5s linear infinite;}
+
+@keyframes float{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body onclick="startMusic()">
+
+<div class="bg"></div>
+<div class="dark"></div>
+
+<audio id="bgMusic" loop>
+<source src="song.mp3" type="audio/mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+<div class="card">
+<h1>I Belong To You 🤍</h1>
+<p>Something is waiting...</p>
+<button class="btn" onclick="next(2)">Continue</button>
+</div>
+</div>
+
+<!-- PAGE 2 CODE -->
+<div class="page" id="page2">
+<div class="card">
+<h2>Enter Code 🔐</h2>
+
+<div>
+<input maxlength="1"><input maxlength="1"><input maxlength="1">
+<input maxlength="1"><input maxlength="1"><input maxlength="1">
+</div>
+
+<button class="btn" onclick="checkCode()">Unlock</button>
+<p id="msg"></p>
+</div>
+</div>
+
+<!-- QUESTIONS (PAGE 3–7) -->
+<div class="page" id="page3">
+<div class="card">
+<h3>First meet?</h3>
+<div class="option" onclick="ans(this,false)">April 3rd</div>
+<div class="option" onclick="ans(this,true)">July 23rd</div>
+<div class="option" onclick="ans(this,false)">May 17th</div>
+<button class="btn" onclick="next(4)">Next</button>
+</div>
+</div>
+
+<div class="page" id="page4">
+<div class="card">
+<h3>First kiss?</h3>
+<div class="option" onclick="ans(this,false)">May 18</div>
+<div class="option" onclick="ans(this,true)">July 23</div>
+<div class="option" onclick="ans(this,false)">April 5</div>
+<button class="btn" onclick="next(5)">Next</button>
+</div>
+</div>
+
+<div class="page" id="page5">
+<div class="card">
+<h3>First chat?</h3>
+<div class="option" onclick="ans(this,false)">April 2</div>
+<div class="option" onclick="ans(this,true)">April 4</div>
+<div class="option" onclick="ans(this,false)">April 8</div>
+<button class="btn" onclick="next(6)">Next</button>
+</div>
+</div>
+
+<div class="page" id="page6">
+<div class="card">
+<h3>Who loves more?</h3>
+<div class="option" onclick="ans(this,false)">Me</div>
+<div class="option" onclick="ans(this,false)">You</div>
+<div class="option" onclick="ans(this,true)">Both</div>
+<button class="btn" onclick="next(7)">Next</button>
+</div>
+</div>
+
+<!-- TIMER -->
+<div class="page" id="page7">
+<div class="card">
+<h2>Forever Together 🤍</h2>
+<div id="timer"></div>
+<button class="btn" onclick="next(8)">Next</button>
+</div>
+</div>
+
+<!-- MEMORY -->
+<div class="page" id="page8">
+<div class="card">
+<h2>Memory 🤍</h2>
+
+<div class="memory-box" onclick="showMemory()">
+Tap to reveal
+</div>
+
+<div id="memory" style="display:none;margin-top:10px;">
+<img src="photo1.jpg" width="100%">
+<p id="typing"></p>
+</div>
+
+<button class="btn" onclick="next(9)">Next</button>
+</div>
+</div>
+
+<!-- GALLERY -->
+<div class="page" id="page9">
+<div class="card">
+<h2>Gallery 🤍</h2>
+
+<div class="gallery">
+
+<div class="flip" onclick="flip(this)">
+<div class="flip-inner">
+<div class="front">💖</div>
+<div class="back"><img src="1.jpg"></div>
+</div>
+</div>
+
+<div class="flip" onclick="flip(this)">
+<div class="flip-inner">
+<div class="front">✨</div>
+<div class="back"><img src="2.jpg"></div>
+</div>
+</div>
+
+<div class="flip" onclick="flip(this)">
+<div class="flip-inner">
+<div class="front">🤍</div>
+<div class="back"><img src="3.jpg"></div>
+</div>
+</div>
+
+<div class="flip" onclick="flip(this)">
+<div class="flip-inner">
+<div class="front">🫶</div>
+<div class="back"><img src="4.jpg"></div>
+</div>
+</div>
+
+</div>
+
+<button class="btn" onclick="next(10)">Next</button>
+</div>
+</div>
+
+<!-- LETTER -->
+<div class="page" id="page10">
+<div class="card">
+<h2>Letter 💌</h2>
+
+<div class="envelope" onclick="openLetter()"></div>
+<div class="letter" id="letter"></div>
+
+</div>
+</div>
+
+<!-- CALL -->
+<div class="call" id="call">
+<div class="card">
+<h2>Call Incoming 📞</h2>
+<button class="btn" onclick="accept()">Answer</button>
+</div>
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<script>
+
+let musicStarted=false;
+function startMusic(){
+if(!musicStarted){
+document.getElementById("bgMusic").play();
+musicStarted=true;
+}
+}
+
+function next(n){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("page"+n).classList.add("active");
+}
+
+/* CODE */
+function checkCode(){
+let code="";
+document.querySelectorAll("input").forEach(i=>code+=i.value);
+if(code==="051823") next(3);
+else document.getElementById("msg").innerText="Wrong 💔";
+}
+
+/* ANSWER */
+let score=0;
+function ans(btn,c){
+if(btn.classList.contains("correct")||btn.classList.contains("wrong")) return;
+btn.classList.add(c?"correct":"wrong");
+if(c) score++;
+}
+
+/* TIMER */
+setInterval(()=>{
+let start=new Date("2023-05-18");
+let now=new Date();
+let d=Math.floor((now-start)/86400000);
+document.getElementById("timer").innerText=d+" Days Together 🤍";
+},1000);
+
+/* MEMORY */
+function showMemory(){
+document.getElementById("memory").style.display="block";
+let txt="You mean everything to me 🤍 I love you forever 💕";
+let i=0;
+document.getElementById("typing").innerText="";
+function type(){
+if(i<txt.length){
+document.getElementById("typing").innerText+=txt[i++];
+setTimeout(type,40);
+}}
+type();
+}
+
+/* FLIP */
+function flip(el){el.classList.toggle("flipped");}
+
+/* LETTER */
+function openLetter(){
+let text="I love you forever 🤍💍";
+document.getElementById("letter").style.display="block";
+document.getElementById("letter").innerText=text;
+setTimeout(()=>document.getElementById("call").style.display="flex",2000);
+}
+
+/* CALL */
+function accept(){
+window.location.href="https://wa.me/94771636959";
+}
+
+/* HEARTS */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"vw";
+document.getElementById("hearts").appendChild(h);
+setTimeout(()=>h.remove(),5000);
+},300);
+
+</script>
+
+</body>
+</html>
